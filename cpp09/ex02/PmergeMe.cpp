@@ -1,23 +1,5 @@
 #include "PmergeMe.hpp"
 
-void PmergeMe::dispVec(vector<int> &vec)
-{
-	for (size_t i = 0; i < vec.size(); i++)
-		cout << vec[i] << " ";
-	cout << "\n";
-}
-
-void PmergeMe::bits(size_t num)
-{
-	char c;
-	for (size_t i = sizeof(num) * 8 - 1; i != -1UL; i--)
-	{
-		c = ((num >> i) & 1) + '0';
-		write(1, &c, 1);
-	}
-	write(1, "\n", 1);
-}
-
 size_t PmergeMe::jacobIndex(int index)
 {
 	size_t num = 0;
@@ -76,59 +58,66 @@ size_t PmergeMe::nextJacob(size_t index)
 	return lower + upper - index + 1;
 }
 
-void PmergeMe::descend()
+void PmergeMe::dispVec(vector<int> &vec)
 {
-	for (size_t i = 0; i < size; i++)
-		start.push_back(rand() % (size * 10));
-
-	for (jump = 2; jump <= size; jump *= 2)
-	{
-		for (size_t i = 0; (i * jump + jump) <= size; i++)
-		{
-			size_t one = i * jump;
-			size_t two = i * jump + jump / 2;
-
-			if (*(start.begin() + one) < *(start.begin() + two))
-				swap_ranges(start.begin() + one, start.begin() + two, start.begin() + two);
-			compCount++;
-		}
-	}
-	cout << "____________________________________\n\n";
+	for (size_t i = 0; i < vec.size(); i++)
+		cout << vec[i] << " ";
+	cout << "\n\n";
 }
 
-void PmergeMe::ascend()
+void PmergeMe::dispVec(const vector<Pair> &ref)
 {
-	for (jump /= 4; jump >= 1; jump = jump / 2)
+	for (size_t i = 0; i < ref.size(); i++)
 	{
-		// final.insert(final.begin)
-		for (size_t i = 0; i < start.size() / jump; i += 2)
-		{
-			cout << start[i * jump] << " - " << start[(i) * jump +  jump] << " | ";
-
-			// It lower = lower_bound(final.begin(), final.end(), start[nextJacob(i * jump)]);
-
-			// final.insert(lower, start[nextJacob(i * jump)]);
-		}
-		cout << "\n";
+		cout << "[" << ref[i].first << " / " << ref[i].second << "] ";
 	}
+	cout << "\n\n";
+}
+
+vector<pair<int, int> > PmergeMe::referencePairs()
+{
+	vector<pair<int, int> > res;
+
+	for (size_t i = 0; i < start.size(); i++)
+	{
+		res.push_back(Pair(start[i], -1));
+	}
+	return res;
 }
 
 void PmergeMe::loop()
 {
 
-	srand(time(0));
-	start.reserve(size);
+	if (jump > start.size())
+		return;
 
-	descend();
 	dispVec(start);
+	cout << "_______________________\n\n";
+
+	for (size_t i = 0; i < start.size(); i += jump)
+	{
+		Pair tmp;
+
+		tmp.first = start[i];
+		tmp.second = start[i + jump / 2];
+		cout << "a " << tmp.first << " - b " << tmp.second << " | ";
+	}
 	cout << "\n";
-	ascend();
+
+	jump *= 2;
+	loop();
 }
 
 PmergeMe::PmergeMe()
 {
-	size = 4;
-	compCount = 0;
+}
+
+PmergeMe::PmergeMe(size_t size) : size(size), jump(2), compCount(0)
+{
+	for (size_t i = 0; i < size; i++)
+		start.push_back(rand() % (size * 10));
+	top = &start;
+	loop();
 }
 
 PmergeMe::~PmergeMe()
