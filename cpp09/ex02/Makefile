@@ -27,11 +27,21 @@ fclean: clean
 
 re: fclean all
 
-ARGS 		= ""
+ARG1 		= $$(seq 8 | shuf)
+ARG2 		= $$(seq 9 | shuf)
+ARG3 		= $$(seq 1 | shuf)
+ARG4 		= $$(seq 2 | shuf)
 
-g: re
-	./$(NAME) $(ARGS)
-	make fclean
+g: all
+	./$(NAME) $(ARG1)
+	./$(NAME) $(ARG2)
+# 	./$(NAME) $(ARG3)
+# 	./$(NAME) $(ARG4)
+# 	make fclean
+	
+v: all
+	valgrind -q --leak-check=full ./$(NAME) $(ARGS)
+# 	make fclean
 
 -include $(DEPS)
 

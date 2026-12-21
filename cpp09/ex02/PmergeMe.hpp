@@ -1,55 +1,34 @@
 #ifndef PMERGEME_HPP
 #define PMERGEME_HPP
 
-// #include <cstdlib>
-// #include <ctime>
-// #include <string>
-
-// #include <list>
 #include <vector>
 #include <iostream>
-#include <algorithm>
-#include <unistd.h>
+#include <climits>
+#include <cstdlib>
 
 using std::cout;
-using std::lower_bound;
 using std::pair;
-using std::swap_ranges;
 using std::vector;
-typedef vector<int>::iterator It;
-typedef pair<int, int> Pair;
+
+// typedef vector<int>::iterator It;
+typedef pair<int, int> IntPair;
+typedef std::vector<int>::iterator IntIt;
+typedef std::vector<IntPair>::iterator PairIt;
 
 class PmergeMe
 {
 private:
-    size_t size;
-    size_t jump;
-    vector<int> *top;
-    std::vector<int> start;
-    std::vector<int> final;
-    size_t compCount;
+    vector<int> start;
+    void disp_pairs(vector<IntPair> pairs, bool has_straggler, int straggler);
+    long strToLongCheck(const std::string &ref);
 
 public:
-    PmergeMe();
-    PmergeMe(size_t size);
+    // make this OCF
+    PmergeMe(int ac, const char *av[]);
     ~PmergeMe();
 
-    void dispVec(vector<int> &vec);
-    void dispVec(const vector<Pair> &ref);
-    // void bits(size_t num);
+    void run(void);
 
-    size_t jacobIndex(int index);
-    size_t upperBound(size_t num);
-    size_t lowerBound(size_t num);
-    size_t nextJacob(size_t index);
-
-    // void recursion();
-
-    // void descend();
-    // void ascend();
-
-    vector<pair<int, int> > referencePairs();
-    void loop();
 };
 
 #endif
