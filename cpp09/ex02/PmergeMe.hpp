@@ -19,6 +19,8 @@ class PmergeMe
 {
 private:
     vector<int> start;
+	vector<IntPair> pairs;
+    vector< vector<IntPair> > ouroboros;
     void disp_pairs(vector<IntPair> pairs, bool has_straggler, int straggler);
     long strToLongCheck(const std::string &ref);
 

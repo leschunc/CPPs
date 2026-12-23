@@ -16,8 +16,15 @@ PmergeMe::PmergeMe(int ac, const char *av[])
 	if (ac < 2)
 		return;
 
-	for (int i = 1; i < ac; i++)
-		start.push_back(strToLongCheck(av[i]));
+	int i;
+	for (i = 1; i + 1 < ac; i += 2)
+	{
+		cout << av[i] << " " << av[i + 1] << "\n";
+		// start.push_back(strToLongCheck(av[i]));
+
+	}
+	if (i < ac)
+		cout << ">> " << av[i] << "\n";
 }
 
 PmergeMe::~PmergeMe()
@@ -32,6 +39,8 @@ void PmergeMe::disp_pairs(vector<IntPair> pairs, bool has_straggler, int straggl
 	if (has_straggler) cout << straggler << "\n";
 }
 
+
+
 void PmergeMe::run()
 {
 	vector<IntPair> pairs;
@@ -42,11 +51,7 @@ void PmergeMe::run()
 
 	for (it = start.begin(); it + 1 < start.end(); it += 2)
 	{
-
 		pairs.push_back(IntPair(*it, *(it + 1)));
-		
-
-
 		// cout << *it << " " << *(it + 1) << "\n";
 	}
 
@@ -56,10 +61,12 @@ void PmergeMe::run()
 		straggler = *it;
 	}
 
-
 	disp_pairs(pairs, has_straggler, straggler);
 
-	
+	ouroboros.push_back(pairs);
+
+
+
 	cout << "\n";
 }
 

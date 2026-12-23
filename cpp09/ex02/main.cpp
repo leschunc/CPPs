@@ -13,7 +13,7 @@ int main(int ac, const char *av[])
 		// (void)ptr;
 		
 		// throw std::range_error("");
-		pMergeMe.run();
+		// pMergeMe.run();
 	}
 	catch(const std::runtime_error& e)
 	{
